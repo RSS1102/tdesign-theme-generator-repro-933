@@ -1,0 +1,9 @@
+{
+  "baselineCommit": "062c51847ec36acaf61bcf5068ad4584a6995a1b",
+  "fixedCommit": "a91b62ef0156b49f0fc1370b4be17d1208e3fe49",
+  "pr": "https://github.com/Tencent/tdesign/pull/933",
+  "builds": {
+    "baseline": "b89269531a06cfe47b3394848542c313ec6b584c90e659f28a98cddaf060b3af",
+    "fixed": "a9c6985208f47c144a4a4fd14d846b7ce56d634edec0d1726dbfcb7f9743e4fb"
+  }
+}

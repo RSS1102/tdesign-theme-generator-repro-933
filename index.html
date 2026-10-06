@@ -1,0 +1,28 @@
+<!doctype html>
+<html lang="zh-CN">
+<head>
+<meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
+<title>Theme Generator 刷新问题复现 · PR #933</title>
+<style>
+*{box-sizing:border-box}body{margin:0;background:#f4f6fa;color:#172238;font:14px/1.5 system-ui,sans-serif;padding:16px}h1{font-size:22px;margin:0 0 5px}.intro{margin:0;color:#526075}header{display:flex;justify-content:space-between;align-items:center;gap:16px}.toolbar{display:flex;gap:8px;flex-shrink:0}button{padding:8px 12px;border:1px solid #ccd4e1;border-radius:6px;background:white;color:#172238;cursor:pointer}button.active{background:#0052d9;color:white;border-color:#0052d9}.steps{margin:12px 0;padding:8px 12px;background:white;border:1px solid #dce2ec;border-radius:6px}.grid{display:grid;grid-template-columns:1fr 1fr;gap:14px}.case{background:white;border:1px solid #dce2ec;border-radius:8px;overflow:hidden}.label{display:flex;justify-content:space-between;padding:10px 14px;font-weight:650}.baseline .label{background:#fff0ee;color:#a13025}.fixed .label{background:#e8f4ec;color:#17693e}iframe{display:block;border:0;width:100%;height:calc(100vh - 177px);min-height:560px}code{font-family:ui-monospace,monospace;font-weight:400}a{color:#0052d9}
+</style></head>
+<body>
+<header><div><h1>Theme Generator 刷新问题复现</h1><p class="intro">原版与修复版均为上游源码的生产构建；独立宿主页没有预加载 TDesign CSS。</p></div><div class="toolbar"><button id="light">Light</button><button id="dark">Dark</button><button id="refresh-all">刷新两侧并对比</button><button id="reset">清空复现配置</button></div></header>
+<p class="steps">① 点击控制器入口 → 字体选择「大号」；圆角选择「超大」　② 点击上方「刷新两侧并对比」　③ 比较刷新前与当前 CSS。品牌色操作可单独复现空 HEX 异常。</p>
+<div class="grid"><section class="case baseline"><div class="label"><span>原版 · 上游 main</span><code>062c518</code></div><iframe id="baseline" title="原版控制器"></iframe></section><section class="case fixed"><div class="label"><span>修复版 · PR #933</span><code>a91b62e</code></div><iframe id="fixed" title="修复版控制器"></iframe></section></div>
+<script>
+const params=new URLSearchParams(location.search);
+let mode=params.get('mode')==='dark'?'dark':'light';
+const basePort=Number(location.port)||19830;
+function consumerOrigin(offset){
+  const url=new URL(location.origin);
+  if(url.port||['localhost','127.0.0.1'].includes(url.hostname))url.port=String(basePort+offset);
+  else url.hostname=url.hostname.replace(/(^|-)19830(?=-|\.)/,`$1${basePort+offset}`);
+  return url.origin;
+}
+function navigate(){for(const [id,offset] of [['baseline',1],['fixed',2]])document.getElementById(id).src=`${consumerOrigin(offset)}/page.html?version=${id}&mode=${mode}&parentOrigin=${encodeURIComponent(location.origin)}`;for(const m of ['light','dark'])document.getElementById(m).classList.toggle('active',m===mode)}
+for(const m of ['light','dark'])document.getElementById(m).onclick=()=>{mode=m;history.replaceState(null,'',`?mode=${mode}`);navigate()};
+document.getElementById('refresh-all').onclick=()=>{for(const [id,offset] of [['baseline',1],['fixed',2]])document.getElementById(id).contentWindow.postMessage({action:'captureReload'},consumerOrigin(offset))};
+document.getElementById('reset').onclick=()=>{for(const [id,offset] of [['baseline',1],['fixed',2]])document.getElementById(id).contentWindow.postMessage({action:'reset'},consumerOrigin(offset))};
+navigate();
+</script></body></html>

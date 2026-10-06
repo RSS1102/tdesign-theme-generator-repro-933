@@ -1,0 +1,26 @@
+[
+  {
+    "level": "error",
+    "message": "Error: unexpected hex \n    at o5 (http://127.0.0.1:19831/assets/baseline.js:13952:11)\n    at Dl (http://127.0.0.1:19831/assets/baseline.js:14391:44)\n    at bN (http://127.0.0.1:19831/assets/baseline.js:14437:61)\n    at mN (http://127.0.0.1:19831/assets/baseline.js:14434:10)\n    at http://127.0.0.1:19831/assets/baseline.js:14514:14\n    at Array.map (<anonymous>)\n    at t.value (http://127.0.0.1:19831/assets/baseline.js:14513:18)\n    at t.value (http://127.0.0.1:19831/assets/baseline.js:14553:15)\n    at T7 (http://127.0.0.1:19831/assets/baseline.js:14829:51)\n    at EN (http://127.0.0.1:19831/assets/baseline.js:14836:38)",
+    "timestamp": "2026-10-06T23:08:45.789Z",
+    "url": "http://127.0.0.1:19831/assets/baseline.js"
+  },
+  {
+    "level": "error",
+    "message": "Error: unexpected hex \n    at o5 (http://127.0.0.1:19831/assets/baseline.js:13952:11)\n    at Dl (http://127.0.0.1:19831/assets/baseline.js:14391:44)\n    at bN (http://127.0.0.1:19831/assets/baseline.js:14437:61)\n    at mN (http://127.0.0.1:19831/assets/baseline.js:14434:10)\n    at http://127.0.0.1:19831/assets/baseline.js:14514:14\n    at Array.map (<anonymous>)\n    at t.value (http://127.0.0.1:19831/assets/baseline.js:14513:18)\n    at t.value (http://127.0.0.1:19831/assets/baseline.js:14553:15)\n    at T7 (http://127.0.0.1:19831/assets/baseline.js:14829:51)\n    at EN (http://127.0.0.1:19831/assets/baseline.js:14836:38)",
+    "timestamp": "2026-10-06T23:10:28.851Z",
+    "url": "http://127.0.0.1:19831/page.html?version=baseline&mode=dark"
+  },
+  {
+    "level": "error",
+    "message": "Error: unexpected hex \n    at o5 (http://127.0.0.1:19831/assets/baseline.js:13952:11)\n    at Dl (http://127.0.0.1:19831/assets/baseline.js:14391:44)\n    at bN (http://127.0.0.1:19831/assets/baseline.js:14437:61)\n    at mN (http://127.0.0.1:19831/assets/baseline.js:14434:10)\n    at http://127.0.0.1:19831/assets/baseline.js:14514:14\n    at Array.map (<anonymous>)\n    at t.value (http://127.0.0.1:19831/assets/baseline.js:14513:18)\n    at t.value (http://127.0.0.1:19831/assets/baseline.js:14553:15)\n    at T7 (http://127.0.0.1:19831/assets/baseline.js:14829:51)\n    at EN (http://127.0.0.1:19831/assets/baseline.js:14836:38)",
+    "timestamp": "2026-10-06T23:10:37.497Z",
+    "url": "http://127.0.0.1:19831/assets/baseline.js"
+  },
+  {
+    "level": "error",
+    "message": "Error: unexpected hex \n    at o5 (http://127.0.0.1:19831/assets/baseline.js:13952:11)\n    at Dl (http://127.0.0.1:19831/assets/baseline.js:14391:44)\n    at bN (http://127.0.0.1:19831/assets/baseline.js:14437:61)\n    at mN (http://127.0.0.1:19831/assets/baseline.js:14434:10)\n    at http://127.0.0.1:19831/assets/baseline.js:14514:14\n    at Array.map (<anonymous>)\n    at t.value (http://127.0.0.1:19831/assets/baseline.js:14513:18)\n    at t.value (http://127.0.0.1:19831/assets/baseline.js:14553:15)\n    at T7 (http://127.0.0.1:19831/assets/baseline.js:14829:51)\n    at EN (http://127.0.0.1:19831/assets/baseline.js:14836:38)",
+    "timestamp": "2026-10-06T23:10:51.623Z",
+    "url": "http://127.0.0.1:19831/page.html?version=baseline&mode=light"
+  }
+]

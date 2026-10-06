@@ -1,0 +1,9 @@
+{
+  "name": "tdesign-theme-generator-repro-933",
+  "version": "1.0.0",
+  "private": true,
+  "type": "module",
+  "license": "MIT",
+  "scripts": { "start": "node serve.mjs" },
+  "stackblitz": { "startCommand": "npm start" }
+}

@@ -1,0 +1,33 @@
+<!doctype html>
+<html lang="zh-CN"><head><meta charset="utf-8"><title>真实控制器操作复现</title>
+<style>
+*{box-sizing:border-box}body{margin:0;padding:16px;background:var(--td-bg-color-page,#fff);color:var(--td-text-color-primary,#172238);font:13px/1.5 system-ui,sans-serif}.content{width:320px;max-width:calc(100vw - 32px)}h2{margin:0 0 10px;font-size:18px}.action{padding:8px 10px;border:1px solid #a4b2c5;border-radius:5px;background:var(--td-bg-color-container,#fff);color:inherit;cursor:pointer}.phase{margin:10px 0;color:var(--td-text-color-secondary,#526075)}.sample{background:var(--td-brand-color,#0052d9);color:white;padding:10px 20px;border:0;cursor:pointer;font-size:var(--td-font-size-body-large,16px);line-height:var(--td-line-height-body-large,24px);border-radius:var(--td-radius-default,3px);box-shadow:var(--td-shadow-3,none);margin:8px 0 20px}table{border-collapse:collapse;width:100%;table-layout:fixed;font-size:12px}td,th{text-align:left;padding:8px 5px;border-bottom:1px solid var(--td-component-border,#dce2ec);vertical-align:top}th{font-weight:600}.token{width:43%}.value{font:12px/1.5 ui-monospace,monospace;word-break:break-word}.shadow .value{white-space:nowrap;overflow:hidden;text-overflow:ellipsis}.changed{color:#d54941;font-weight:700}.errors{margin-top:14px;padding:10px;border:1px solid var(--td-component-border,#dce2ec);border-radius:5px;font:12px/1.5 ui-monospace,monospace;word-break:break-word}.errors.failed{background:#fff0ee;color:#a13025;border-color:#d54941}.note{font-size:12px;color:var(--td-text-color-secondary,#526075)}
+</style></head><body>
+<div class="content"><h2 id="heading"></h2><button class="action" id="reload">整页刷新并对比</button><p class="phase" id="phase">尚未记录刷新前数值</p><button class="sample">预览按钮</button><table><thead><tr><th class="token">实际 CSS</th><th>刷新前</th><th>当前</th></tr></thead><tbody id="values"></tbody></table><div class="errors" id="errors">尚未捕获运行异常</div><p class="note">读数来自宿主页 getComputedStyle；配置通过真实控制器操作。</p></div>
+<script type="module">
+// Consumer bundlers normally replace this flag. Both compared builds use the same host shim.
+window.process={env:{NODE_ENV:'production'}};
+const query=new URLSearchParams(location.search);
+const version=query.get('version')==='baseline'?'baseline':'fixed';
+const mode=query.get('mode')==='dark'?'dark':'light';
+const parentOrigin=query.get('parentOrigin')||`http://127.0.0.1:${Number(location.port)-(version==='baseline'?1:2)}`;
+document.documentElement.setAttribute('theme-mode',mode);
+document.getElementById('heading').textContent=`${mode==='dark'?'Dark':'Light'} · ${version==='baseline'?'原版':'修复版'}`;
+const key='theme-repro-before-v1';
+let previous=JSON.parse(sessionStorage.getItem(key)||'null');
+if(previous?.mode!==mode){sessionStorage.removeItem(key);previous=null}
+const tokens=[['字号 body-large','--td-font-size-body-large'],['圆角 default','--td-radius-default'],['行高 body-large','--td-line-height-body-large'],['圆形 circle','--td-radius-circle'],['中性色 gray-4','--td-gray-color-4'],['阴影 shadow-3','--td-shadow-3']];
+const values=()=>{const style=getComputedStyle(document.documentElement);return Object.fromEntries(tokens.map(([,name])=>[name,style.getPropertyValue(name).trim()]))};
+function render(){const current=values();document.getElementById('phase').textContent=previous?'整页刷新后 · 已保留刷新前实测值':'操作中 · 选择预设后点击刷新';const rows=tokens.map(([label,name])=>{const tr=document.createElement('tr');if(name==='--td-shadow-3')tr.classList.add('shadow');for(const [value,cls] of [[label,'token'],[previous?.values[name]??'—','value'],[current[name]||'—','value']]){const td=document.createElement('td');td.textContent=value;td.className=cls;tr.appendChild(td)}if(previous&&previous.values[name].replace(/\s/g,'')!==current[name].replace(/\s/g,''))tr.lastChild.classList.add('changed');return tr});document.getElementById('values').replaceChildren(...rows)}
+const errors=[];function recordError(value){errors.push(String(value));const box=document.getElementById('errors');box.classList.add('failed');box.textContent=errors.join('\n')}
+const nativeConsoleError=console.error.bind(console);
+console.error=(...args)=>{nativeConsoleError(...args);recordError(args.map(value=>value?.message||String(value)).join(' '))};
+window.addEventListener('error',event=>recordError(event.message));
+window.addEventListener('unhandledrejection',event=>recordError(event.reason?.message||event.reason));
+function reloadWithSnapshot(){sessionStorage.setItem(key,JSON.stringify({mode,values:values()}));location.reload()}
+document.getElementById('reload').onclick=reloadWithSnapshot;
+window.addEventListener('message',event=>{if(event.source!==parent||event.origin!==parentOrigin)return;if(event.data?.action==='captureReload')reloadWithSnapshot();if(event.data?.action==='reset'){for(const name of ['custom-theme-options','custom-theme-tokens'])localStorage.removeItem(name);sessionStorage.removeItem(key);location.reload()}});
+new MutationObserver(render).observe(document.head,{childList:true,subtree:true,characterData:true});
+const generator=document.createElement('td-theme-generator');generator.setAttribute('device','web');document.body.appendChild(generator);
+await import(`./assets/${version}.js`);render();
+</script></body></html>
