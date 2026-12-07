@@ -1,12 +1,22 @@
 # Theme Generator 操作复现（PR #933）
 
-对比上游原版 `062c518` 与修复版 `a91b62e` 的真实生产构建。无需 Flutter、npm 安装或联网，本地运行只需要 Python 3（或 Node.js）和桌面浏览器。
+在两个独立的 StackBlitz 页面运行同一份最小宿主页，每份加载对应版本的主题生成器构建。
 
-## 在线沙盒
+| 沙盒 | 生成器版本 | 源码 |
+| --- | --- | --- |
+| [修复前：打开 StackBlitz](https://stackblitz.com/github/RSS1102/tdesign-theme-generator-repro-933/tree/main/sandboxes/before?startScript=start&title=TDesign%20%23933%20Before) | 上游基线 `72ef4b3` | [沙盒目录](sandboxes/before) |
+| [修复后：打开 StackBlitz](https://stackblitz.com/github/RSS1102/tdesign-theme-generator-repro-933/tree/main/sandboxes/after?startScript=start&title=TDesign%20%23933%20After) | PR #933 `d3b8a83` | [沙盒目录](sandboxes/after) |
 
-[在 StackBlitz 打开可运行沙盒](https://stackblitz.com/github/RSS1102/tdesign-theme-generator-repro-933?startScript=start)
+两边的 `index.html`、`serve.mjs` 和 `package.json` 内容相同。可审查的页面只有一个预览按钮和一个 `td-theme-generator`。每份沙盒均可独立执行 `npm start`，默认使用单个端口 5173，无需安装依赖。建议将 StackBlitz 的预览在桌面浏览器新窗口打开，保证生成器有足够宽度。需要暗色时，给预览地址加 `?mode=dark`。
 
-复现代码及原始截图保存在本仓库。沙盒使用 Node.js 标准库，无 npm 依赖；启动后选择 `19830` 端口预览并在新窗口打开，左右控制器分别使用 `19831`、`19832` 的独立存储。建议关闭编辑器并使用桌面全宽预览。
+1. **刷新恢复**。分别打开两份沙盒的「主参数调节」，字号选「大号」，圆角选「超大」，然后在各自窗口刷新。观察预览按钮，或用开发者工具查看 `--td-font-size-body-large` 和 `--td-radius-default`。修复前恢复为 `16px / 3px`，修复后保留 `17px / 6px`。
+2. **首次改色**。各用全新存储打开两份沙盒，展开「主参数调节」，首次点击黄色品牌色「金花茶黄」。对比控制台是否报 `unexpected hex`，并查看 `--td-gray-color-4` 是否更新。
+
+各目录的 `build.json` 记录源码提交及构建 SHA-256。两个沙盒的页面均未预加载主题 CSS。
+
+## 历史对照记录
+
+下文和仓库根目录的旧版联动沙盒记录的是 `062c518` 与 `a91b62e` 的早期对比。
 
 ## 本地运行
 

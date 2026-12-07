@@ -1,0 +1,23 @@
+<!doctype html>
+<html lang="zh-CN" theme-mode="light">
+  <head>
+    <meta charset="utf-8">
+    <title>TDesign 主题生成器复现</title>
+    <link rel="icon" href="data:,">
+    <script>
+      window.process ??= { env: { NODE_ENV: 'production' } };
+      if (new URLSearchParams(location.search).get('mode') === 'dark') {
+        document.documentElement.setAttribute('theme-mode', 'dark');
+      }
+    </script>
+  </head>
+  <body>
+    <button style="background:var(--td-brand-color);color:white;border:0;padding:8px 16px;
+      font-size:var(--td-font-size-body-large);line-height:var(--td-line-height-body-large);
+      border-radius:var(--td-radius-default);box-shadow:var(--td-shadow-3)">
+      预览按钮
+    </button>
+    <td-theme-generator device="web"></td-theme-generator>
+    <script type="module" src="./theme-generator.js"></script>
+  </body>
+</html>

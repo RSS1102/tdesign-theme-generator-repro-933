@@ -1,0 +1,7 @@
+{
+  "name": "tdesign-theme-generator-minimal-repro",
+  "private": true,
+  "scripts": {
+    "start": "node serve.mjs"
+  }
+}
