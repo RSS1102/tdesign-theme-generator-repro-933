@@ -16,15 +16,15 @@
       <h1>修复前 · 上游 main 基线</h1>
       <p>生成器来源：Tencent/tdesign 的 main 基线，提交 72ef4b3。</p>
       <ol>
-        <li>在 StackBlitz 预览区右上角点击 <strong>Open Preview in new tab</strong>，打开独立预览。</li>
+        <li>点击下方<strong>新窗口打开</strong>按钮，进入独立预览。</li>
         <li>使用桌面宽窗口。点击页面底部「默认主题」右侧的<strong>画笔按钮</strong>，展开「主参数调节」。</li>
         <li>字体选「大号」、圆角选「超大」，刷新独立预览页，观察下方按钮的字号和圆角。</li>
         <li>另用全新存储打开页面，首次点击黄色品牌色，查看 Console 是否出现 <code>unexpected hex</code>。</li>
       </ol>
-    <button style="background:var(--td-brand-color);color:white;border:0;padding:8px 16px;
+    <button type="button" onclick="window.open(location.href, '_blank', 'noopener')" style="background:var(--td-brand-color);color:white;border:0;padding:8px 16px;
       font-size:var(--td-font-size-body-large);line-height:var(--td-line-height-body-large);
       border-radius:var(--td-radius-default);box-shadow:var(--td-shadow-3)">
-      预览按钮
+      新窗口打开
     </button>
     </main>
     <td-theme-generator device="web"></td-theme-generator>
